@@ -49,7 +49,7 @@
     };
     NSString *adUnit = adConfiguration.credentials.settings[@"parameter"];
     _bannerAd = [[GADBannerView alloc]
-          initWithAdSize: GADAdSizeBanner];
+          initWithAdSize:adConfiguration.adSize];
     _bannerAd.adUnitID = adUnit;
     _bannerAd.delegate = self;
     [_bannerAd loadRequest:[GADRequest request]];

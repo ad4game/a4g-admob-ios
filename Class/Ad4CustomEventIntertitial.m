@@ -71,7 +71,7 @@
 - (void)ad:(nonnull id<GADFullScreenPresentingAd>)ad
 didFailToPresentFullScreenContentWithError:(nonnull NSError *)error {
     NSLog(@"Ad did fail to present full screen content.");
-    _adEventDelegate = _loadCompletionHandler(self, error);
+    [_adEventDelegate didFailToPresentWithError:error];
 }
 
 /// Tells the delegate that the ad will present full screen content.

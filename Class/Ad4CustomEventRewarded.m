@@ -69,11 +69,13 @@
 - (void)ad:(nonnull id<GADFullScreenPresentingAd>)ad
     didFailToPresentFullScreenContentWithError:(nonnull NSError *)error {
     NSLog(@"Ad did fail to present full screen content.");
+    [_adEventDelegate didFailToPresentWithError:error];
 }
 
 /// Tells the delegate that the ad will present full screen content.
 - (void)adWillPresentFullScreenContent:(nonnull id<GADFullScreenPresentingAd>)ad {
     NSLog(@"Ad will present full screen content.");
+    [_adEventDelegate willPresentFullScreenView];
 }
 
 - (void)adDidRecordClick:(id<GADFullScreenPresentingAd>)ad{
@@ -89,7 +91,6 @@
 }
 
 - (void)adDidPresentFullScreenContent:(id<GADFullScreenPresentingAd>)ad{
-    [_adEventDelegate willPresentFullScreenView];
     [_adEventDelegate didStartVideo];
     [_adEventDelegate reportImpression];
 }

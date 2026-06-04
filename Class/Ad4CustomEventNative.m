@@ -9,7 +9,7 @@
 #include <stdatomic.h>
 #import <Foundation/Foundation.h>
 
-@interface Ad4CustomEventNative() <GADMediationNativeAd, GADNativeAdLoaderDelegate, GADNativeAdDelegate>
+@interface Ad4CustomEventNative() <GADMediationNativeAd, GADNativeAdLoaderDelegate>
 
 /// The completion handler to call when the ad loading succeeds or fails.
 @property(nonatomic, copy) GADMediationNativeLoadCompletionHandler loadCompletionHandler;
@@ -98,7 +98,6 @@
     NSLog(@"Native ad loaded successfully");
     
     self.nativeAd = nativeAd;
-    self.nativeAd.delegate = self;
     
     // Process ad assets for mediation
     [self processNativeAdAssets];
@@ -198,38 +197,6 @@
     // This method is called when a click is recorded on the native ad.
     NSLog(@"Native ad click recorded on asset: %@", assetName);
     [self.adEventDelegate reportClick];
-}
-
-#pragma mark - GADNativeAdDelegate
-
-- (void)nativeAdDidRecordClick:(GADNativeAd *)nativeAd {
-    NSLog(@"Native ad click recorded");
-    [self.adEventDelegate reportClick];
-}
-
-- (void)nativeAdDidRecordImpression:(GADNativeAd *)nativeAd {
-    NSLog(@"Native ad impression recorded");
-    [self.adEventDelegate reportImpression];
-}
-
-- (void)nativeAdWillPresentScreen:(GADNativeAd *)nativeAd {
-    NSLog(@"Native ad will present screen");
-    [self.adEventDelegate willPresentFullScreenView];
-}
-
-- (void)nativeAdWillDismissScreen:(GADNativeAd *)nativeAd {
-    NSLog(@"Native ad will dismiss screen");
-    [self.adEventDelegate willDismissFullScreenView];
-}
-
-- (void)nativeAdDidDismissScreen:(GADNativeAd *)nativeAd {
-    NSLog(@"Native ad did dismiss screen");
-    [self.adEventDelegate didDismissFullScreenView];
-}
-
-- (void)nativeAdWillLeaveApplication:(GADNativeAd *)nativeAd {
-    NSLog(@"Native ad will leave application");
-    // No corresponding method in GADMediationNativeAdEventDelegate
 }
 
 #pragma mark - Private Methods
