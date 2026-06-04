@@ -9,15 +9,15 @@ Ad4Game iOS adapter for Admob.
 ## Requirements
 
 - iOS 12.0+
-- GoogleMobileAds 11.0+
+- GoogleMobileAds 13.0+
 
 ## Installation
 
 ### CocoaPods
 
 ```ruby
-pod "Ad4AdmobMediation", :git => "https://github.com/ad4game/a4g-admob-ios.git", :tag => "1.0.2"
-pod "Google-Mobile-Ads-SDK", "~> 11.0"
+pod "Ad4AdmobMediation", :git => "https://github.com/ad4game/a4g-admob-ios.git", :tag => "1.0.4"
+pod "Google-Mobile-Ads-SDK", "~> 13.0"
 ```
 
 ### Configure mediation settings for your AdMob ad unit
@@ -33,7 +33,18 @@ You need to add Ad4Game placements provided by the Ad4Game team to the mediation
 
 ## Changelog
 
-### Version 1.0.3 (Latest)
+### Version 1.0.4 (Latest)
+- **SDK Support**: Google Mobile Ads SDK 13.x
+- **Features**: Banner, Interstitial, Rewarded, Native ads
+- **Compatibility**: iOS 12.0+
+- **Changes**: Updated SDK dependency to support 13.x series
+- **Installation**:
+  ```ruby
+  pod "Ad4AdmobMediation", :git => "https://github.com/ad4game/a4g-admob-ios.git", :tag => "1.0.4"
+  pod "Google-Mobile-Ads-SDK", "~> 13.0"
+  ```
+
+### Version 1.0.3 (archived)
 - **SDK Support**: Google Mobile Ads SDK 12.x
 - **Features**: Banner, Interstitial, Rewarded, Native ads
 - **Compatibility**: iOS 12.0+
